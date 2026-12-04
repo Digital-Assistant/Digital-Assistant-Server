@@ -1,0 +1,16 @@
+# OSV-Scanner configuration for Digital-Assistant-Server (gradle.lockfile).
+#
+# Policy (see docs/operations/dependency-scanning.md):
+# - Every suppressed advisory must use a [[IgnoredVulns]] block with:
+#     id          = "<GHSA-or-CVE-ID>"
+#     ignoreUntil = YYYY-MM-DD   # Maximum review window; expired entries fail scripts/ci/scan.sh
+#     reason      = "<why this is accepted or unfixable in the current Quarkus BOM>"
+# - Current recorded debt ceiling: 101 advisories in 29 packages (review date 2026-12-24),
+#   tracked in docs/agentic-readiness/digital-assistant-server-quality-baseline.json.
+# - Any new unignored advisory above the baseline, or any expired ignoreUntil entry, fails CI Gate.
+#
+# Example entry (populate specific IDs from `osv-scanner --format json` when retiring debt):
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2026-12-24
+# reason = "Transitive Quarkus 3.2.10 dependency; awaiting BOM upgrade"
