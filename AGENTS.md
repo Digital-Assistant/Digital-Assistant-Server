@@ -100,7 +100,7 @@ All contributions must follow this comprehensive, sequential lifecycle:
 
 **Definition of done:** see [`CONTRIBUTING.md`, "Definition of Done"](CONTRIBUTING.md#definition-of-done). It includes updating the affected documentation and the decision records (`docs/adr/`) in the same change set.
 
-**Branches and releases:** Branch from `dev` and open pull requests into `dev`; `master` receives releases only, cut by release-please. An agent may push its branch and open a pull request; it never merges, tags, publishes a release or pushes to `dev` or `master`.
+**Branches and releases:** Branch from `dev` and open pull requests into `dev`; `master` receives releases only, cut by release-please. An agent may push its branch, open a pull request, and merge a pull request (`gh pr merge`) only after taking explicit permission from the user (and confirming CI checks are green); it never pushes directly to `dev` or `master`, force-pushes, tags, or publishes a release.
 
 Documentation: `docs/README.md` indexes `docs/`; follow `docs/STYLE_GUIDE.md` and record decisions in `docs/adr/`.
 Section 3 links the map of the code.
