@@ -65,6 +65,18 @@ jobs:
       - name: Build
         run: scripts/ci/build.sh
 
+      - name: Check OpenAPI spec
+        run: scripts/ci/check-openapi.sh
+
+      - name: Upload OpenAPI spec
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openapi-spec
+          path: build/openapi/openapi.yaml
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Test
         env:
           # The packaged URL asks for SSL; the CI MariaDB has none.
@@ -90,13 +102,11 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # Debt: 101 advisories in 29 packages. Review date: 2026-12-24 (proposed, the owner confirms); see docs/branch-protection.md.
-  # Report-only: OSV-Scanner over gradle.lockfile (`./gradlew security`). The existing findings are recorded debt,
-  # so the job is outside `gate.needs` and never blocks a merge; it still fails on a scanner error. The count is
-  # written to the job summary. Switch to blocking with SCAN_MODE=block once the count is zero or an ignore list
-  # with a reason and expiry per entry exists, and then add the job to `gate.needs`.
+  # Debt: 101 advisories in 29 packages. Review date: 2026-12-24 (proposed, the owner confirms); see docs/operations/dependency-scanning.md.
+  # Ratchet-enforced: OSV-Scanner over gradle.lockfile (`scripts/ci/scan.sh`) using osv-scanner.toml and the
+  # committed baseline. Existing recorded debt stays capped while any new advisory or expired ignoreUntil fails `CI Gate`.
   scan:
-    name: Dependency Scan (report-only)
+    name: Dependency Scan
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -105,7 +115,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Scan lockfile (report-only)
+      - name: Scan lockfile (ratchet)
+        env:
+          SCAN_MODE: ratchet
         run: scripts/ci/scan.sh
 
   secrets:
@@ -171,6 +183,18 @@ jobs:
 
       - name: Build
         run: scripts/ci/build.sh
+
+      - name: Check OpenAPI spec
+        run: scripts/ci/check-openapi.sh
+
+      - name: Upload OpenAPI spec
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openapi-spec
+          path: build/openapi/openapi.yaml
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Analyze
         uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
@@ -243,7 +267,7 @@ jobs:
   # failed or cancelled jobs fail the gate.
   gate:
     name: CI Gate
-    needs: [build-test, secrets, codeql, workflow-lint, docs-lint]
+    needs: [build-test, scan, secrets, codeql, workflow-lint, docs-lint]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5

@@ -1,0 +1,1221 @@
+---
+openapi: 3.0.3
+info:
+  title: index API
+  version: 0.0.1
+servers:
+- url: http://localhost:11081
+  description: Auto generated value
+- url: http://0.0.0.0:11081
+  description: Auto generated value
+paths:
+  /api/admin:
+    get:
+      tags:
+      - Admin
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents:
+    post:
+      tags:
+      - Clickevents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JavascriptEvents'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JavascriptEvents'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/all:
+    get:
+      tags:
+      - Clickevents
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/JavascriptEvents'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/clickednode:
+    post:
+      tags:
+      - Clickevents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Userclicknodes'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Userclicknodes'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/fetchbyurl:
+    get:
+      tags:
+      - Clickevents
+      parameters:
+      - name: url
+        in: query
+        schema:
+          default: NA
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/JavascriptEvents'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/fetchrecorddata:
+    get:
+      tags:
+      - Clickevents
+      parameters:
+      - name: domain
+        in: query
+        schema:
+          type: string
+      - name: end
+        in: query
+        schema:
+          format: int64
+          type: integer
+      - name: sessionid
+        in: query
+        schema:
+          type: string
+      - name: start
+        in: query
+        schema:
+          format: int64
+          type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Userclicknodes'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/fetchtimestamp:
+    get:
+      tags:
+      - Clickevents
+      responses:
+        "200":
+          description: OK
+          content:
+            text/plain:
+              schema:
+                format: int64
+                type: integer
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/recordsequencedata:
+    post:
+      tags:
+      - Clickevents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SequenceList'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/sequence/delete:
+    post:
+      tags:
+      - Clickevents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SequenceList'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/sequence/votes/{id}:
+    get:
+      tags:
+      - Clickevents
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int64
+          type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SequenceVotes'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/suggested:
+    get:
+      tags:
+      - Clickevents
+      parameters:
+      - name: domain
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Userclicknodes'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/updateclickednode:
+    post:
+      tags:
+      - Clickevents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Userclicknodes'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Userclicknodes'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/updatesequencedata:
+    post:
+      tags:
+      - Clickevents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SequenceList'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/clickevents/userclick:
+    put:
+      tags:
+      - Clickevents
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClickTrack'
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/domain:
+    get:
+      tags:
+      - Domain
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+  /api/domain/patterns:
+    get:
+      tags:
+      - Domain
+      parameters:
+      - name: domain
+        in: query
+        schema:
+          default: NA
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DomainPatterns'
+  /api/search/all:
+    get:
+      tags:
+      - Search List
+      parameters:
+      - name: domain
+        in: query
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          format: int32
+          type: integer
+      - name: query
+        in: query
+        schema:
+          type: string
+      - name: size
+        in: query
+        required: false
+        schema:
+          format: int32
+          type: integer
+      - name: userSessionId
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/search/links:
+    get:
+      tags:
+      - Search List With Links
+      parameters:
+      - name: additionalParams
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: domain
+        in: query
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          format: int32
+          type: integer
+      - name: query
+        in: query
+        schema:
+          type: string
+      - name: size
+        in: query
+        required: false
+        schema:
+          format: int32
+          type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SequenceList'
+  /api/search/withPermissions:
+    get:
+      tags:
+      - Search With Permissions
+      parameters:
+      - name: additionalParams
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: domain
+        in: query
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          format: int32
+          type: integer
+      - name: query
+        in: query
+        schema:
+          type: string
+      - name: size
+        in: query
+        required: false
+        schema:
+          format: int32
+          type: integer
+      - name: userSessionId
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/search/withPermissions/{id}:
+    get:
+      tags:
+      - Search With ID With Permissions
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int64
+          type: integer
+      - name: additionalParams
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: domain
+        in: query
+        schema:
+          type: string
+      - name: userSessionId
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/search/{id}:
+    get:
+      tags:
+      - Search With ID
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int64
+          type: integer
+      - name: domain
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/searchTerms/all:
+    get:
+      tags:
+      - Search Terms
+      parameters:
+      - name: domain
+        in: query
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          format: int32
+          type: integer
+      - name: query
+        in: query
+        schema:
+          type: string
+      - name: size
+        in: query
+        required: false
+        schema:
+          format: int32
+          type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/sequence/reindex/{id}:
+    post:
+      tags:
+      - Sequence List Service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int64
+          type: integer
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/sequence/update:
+    post:
+      tags:
+      - Sequence List Service
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SequenceList'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/status:
+    post:
+      tags:
+      - Status Service
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Status'
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/status/all:
+    get:
+      tags:
+      - Status Service
+      parameters:
+      - name: isActive
+        in: query
+        required: false
+        schema:
+          type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Status'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/status/category/{category}:
+    get:
+      tags:
+      - Status Service
+      parameters:
+      - name: category
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: isActive
+        in: query
+        required: false
+        schema:
+          type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Status'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/status/{id}:
+    get:
+      tags:
+      - Status Service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int32
+          type: integer
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+    put:
+      tags:
+      - Status Service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int32
+          type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Status'
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+    delete:
+      tags:
+      - Status Service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int32
+          type: integer
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/status/{id}/toggle-active:
+    patch:
+      tags:
+      - Status Service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int32
+          type: integer
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/user/checkauthid:
+    post:
+      tags:
+      - User
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserAuthData'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserAuthData'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/user/checkusersession:
+    post:
+      tags:
+      - User
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserSessionData'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSessionData'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/user/getsessionkey:
+    get:
+      tags:
+      - User
+      parameters:
+      - name: nist-voice-usersessionid
+        in: cookie
+        schema:
+          $ref: '#/components/schemas/Cookie'
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/users/me:
+    get:
+      tags:
+      - Users
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme:
+        - user
+  /api/votes/addVote:
+    post:
+      tags:
+      - Votes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SequenceVotes'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/votes/deleteVote/{id}/{userSessionId}:
+    delete:
+      tags:
+      - Votes
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int64
+          type: integer
+      - name: userSessionId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/votes/{id}:
+    get:
+      tags:
+      - Votes
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int64
+          type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SequenceVotes'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+  /api/votes/{id}/{userSessionId}:
+    get:
+      tags:
+      - Votes
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int64
+          type: integer
+      - name: userSessionId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SequenceVotes'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+components:
+  schemas:
+    ClickTrack:
+      required:
+      - usersessionid
+      type: object
+      properties:
+        id:
+          format: int64
+          type: integer
+        usersessionid:
+          maxLength: 500
+          pattern: \S
+          type: string
+        clicktype:
+          maxLength: 200
+          type: string
+        clickedname:
+          maxLength: 2000
+          type: string
+        recordid:
+          format: int64
+          type: integer
+        domain:
+          maxLength: 5000
+          type: string
+        createdat:
+          format: int64
+          type: integer
+    Cookie:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: string
+        version:
+          format: int32
+          type: integer
+        path:
+          type: string
+        domain:
+          type: string
+    DomainPatterns:
+      type: object
+      properties:
+        id:
+          format: int32
+          type: integer
+        domain:
+          type: string
+        patterntype:
+          type: string
+        patternvalue:
+          type: string
+        otherpatterntype:
+          type: string
+        createdat:
+          format: int64
+          type: integer
+    Instant:
+      format: date-time
+      type: string
+      example: 2022-03-10T16:15:50Z
+    JavascriptEvents:
+      type: object
+      properties:
+        id:
+          format: int32
+          type: integer
+        sessionid:
+          maxLength: 500
+          type: string
+        clickednodename:
+          type: string
+        domain:
+          maxLength: 500
+          type: string
+        urlpath:
+          type: string
+        data:
+          type: string
+        created_at:
+          format: int64
+          type: integer
+    SequenceList:
+      type: object
+      properties:
+        id:
+          format: int64
+          type: integer
+        name:
+          maxLength: 5000
+          type: string
+        usersessionid:
+          maxLength: 500
+          type: string
+        userclicknodelist:
+          maxLength: 5000
+          type: string
+        domain:
+          maxLength: 500
+          type: string
+        createdat:
+          format: int64
+          type: integer
+        userclicknodesSet:
+          uniqueItems: true
+          type: array
+          items:
+            $ref: '#/components/schemas/Userclicknodes'
+        sequenceVotes:
+          uniqueItems: true
+          type: array
+          items:
+            $ref: '#/components/schemas/SequenceVotes'
+        deleted:
+          format: int32
+          type: integer
+        isValid:
+          format: int32
+          type: integer
+        isIgnored:
+          format: int32
+          type: integer
+        additionalParams:
+          type: object
+          additionalProperties: {}
+        SharableLink:
+          type: string
+        upVoteCount:
+          format: int32
+          type: integer
+        downVoteCount:
+          format: int32
+          type: integer
+        sharableLink:
+          type: string
+    SequenceVotes:
+      type: object
+      properties:
+        id:
+          format: int64
+          type: integer
+        sequenceid:
+          format: int64
+          type: integer
+        upvote:
+          format: int32
+          type: integer
+        downvote:
+          format: int32
+          type: integer
+    Status:
+      required:
+      - name
+      type: object
+      properties:
+        id:
+          format: int32
+          type: integer
+        name:
+          maxLength: 100
+          pattern: \S
+          type: string
+        description:
+          type: string
+        category:
+          maxLength: 50
+          type: string
+        order:
+          format: int32
+          type: integer
+        isActive:
+          type: boolean
+        createdAt:
+          $ref: '#/components/schemas/Instant'
+        updatedAt:
+          $ref: '#/components/schemas/Instant'
+    User:
+      type: object
+      properties:
+        userName:
+          type: string
+    UserAuthData:
+      required:
+      - authid
+      type: object
+      properties:
+        id:
+          format: int64
+          type: integer
+        authid:
+          maxLength: 2000
+          pattern: \S
+          type: string
+        emailid:
+          type: string
+          writeOnly: true
+        authsource:
+          type: string
+        createdat:
+          format: int64
+          type: integer
+    UserSessionData:
+      type: object
+      properties:
+        id:
+          format: int64
+          type: integer
+        userauthid:
+          format: int64
+          type: integer
+        usersessionid:
+          type: string
+        createdat:
+          format: int64
+          type: integer
+    Userclicknodes:
+      type: object
+      properties:
+        id:
+          format: int64
+          type: integer
+        sessionid:
+          type: string
+        clickednodename:
+          type: string
+        objectdata:
+          type: string
+        html5:
+          format: int32
+          type: integer
+        clickedpath:
+          type: string
+        urlpath:
+          type: string
+        domain:
+          type: string
+        createdat:
+          format: int64
+          type: integer
+  securitySchemes:
+    SecurityScheme:
+      type: openIdConnect
+      description: Authentication
+      openIdConnectUrl: http://127.0.0.1:8080/realms/UDAN/.well-known/openid-configuration

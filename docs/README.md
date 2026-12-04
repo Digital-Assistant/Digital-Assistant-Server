@@ -10,6 +10,8 @@ Rules for writing pages are in [STYLE_GUIDE.md](STYLE_GUIDE.md).
 | [api-routes.md](api-routes.md) | Every route under `/api` with its auth rule |
 | [request-filters.md](request-filters.md) | Filter order, the dev-profile exceptions and the exact security headers |
 | [deployment-notes.md](deployment-notes.md) | OIDC keys to set per deployment, Hibernate Search modes, re-index load, JSON logs |
+| [operations/flyway-expand-and-contract.md](operations/flyway-expand-and-contract.md) | Expand-and-contract rules so Flyway migrations stay safe across image rollbacks |
+| [operations/dependency-scanning.md](operations/dependency-scanning.md) | OSV-Scanner ratchet, `osv-scanner.toml` expiry policy, and `k6` smoke usage |
 | [preflight-check.md](preflight-check.md) | What `pre-flight-check.sh` checks and what its messages mean |
 | [likec4/README.md](likec4/README.md) | The LikeC4 model of the Server: internals and dependencies |
 | [adr/README.md](adr/README.md) | Decision records (index, template, first records) |

@@ -1,0 +1,72 @@
+name: Performance Smoke (k6)
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Target Server base URL without trailing /api (defaults to vars.TEST_BASE_URL)
+        required: false
+        type: string
+      udan_realm:
+        description: UDAN-Realm header value
+        required: false
+        default: UDAN
+        type: string
+      vus:
+        description: Number of virtual users
+        required: false
+        default: '5'
+        type: string
+      duration:
+        description: Test duration (for example 30s)
+        required: false
+        default: 30s
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  perf-smoke:
+    name: Run k6 search smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install k6 (checksum verified)
+        env:
+          K6_VERSION: 0.54.0
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          archive="k6-v${K6_VERSION}-linux-amd64.tar.gz"
+          base="https://github.com/grafana/k6/releases/download/v${K6_VERSION}"
+          curl -fsSL -o "${tmp}/${archive}" "${base}/${archive}"
+          curl -fsSL -o "${tmp}/checksums.txt" "${base}/k6-v${K6_VERSION}-checksums.txt"
+          (
+            cd "$tmp"
+            grep "  ${archive}\$" checksums.txt | sha256sum -c -
+            tar -xzf "$archive"
+          )
+          mkdir -p "$HOME/.local/bin"
+          install -m 0755 "${tmp}/k6-v${K6_VERSION}-linux-amd64/k6" "$HOME/.local/bin/k6"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Run k6 search smoke test
+        env:
+          INPUT_BASE_URL: ${{ inputs.base_url }}
+          VAR_BASE_URL: ${{ vars.TEST_BASE_URL }}
+          UDAN_REALM: ${{ inputs.udan_realm }}
+          VUS: ${{ inputs.vus }}
+          DURATION: ${{ inputs.duration }}
+          AUTH_TOKEN: ${{ secrets.PERF_AUTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          target="${INPUT_BASE_URL:-$VAR_BASE_URL}"
+          [[ -n "$target" ]] || { echo "::error::Provide base_url input or set TEST_BASE_URL repo variable"; exit 1; }
+          BASE_URL="$target" k6 run scripts/perf/search-smoke.js
