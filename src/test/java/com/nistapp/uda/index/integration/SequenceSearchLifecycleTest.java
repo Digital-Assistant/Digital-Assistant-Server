@@ -87,6 +87,25 @@ class SequenceSearchLifecycleTest {
 	@TestSecurity(user = LEGACY_USER)
 	@OidcSecurity(claims = {@Claim(key = "azp", value = "backend-service"),
 			@Claim(key = "sub", value = "kc-sub-lifecycle-legacy")})
+	void recordingWithoutValidAndIgnoredFlagsIsSavedAsSearchable() {
+		String domain = "flags-default-" + UUID.randomUUID() + ".example.test";
+		Number seqIdNumber = given().contentType(ContentType.JSON)
+				.body(Map.of(
+						"name", "Flags default recording " + UUID.randomUUID(),
+						"domain", domain,
+						"userclicknodesSet", List.of()))
+				.when().post("/api/clickevents/recordsequencedata")
+				.then().statusCode(200)
+				.body("isValid", equalTo(1))
+				.body("isIgnored", equalTo(0))
+				.extract().path("id");
+		createdSequenceIds.add(seqIdNumber.longValue());
+	}
+
+	@Test
+	@TestSecurity(user = LEGACY_USER)
+	@OidcSecurity(claims = {@Claim(key = "azp", value = "backend-service"),
+			@Claim(key = "sub", value = "kc-sub-lifecycle-legacy")})
 	void fullSequenceSearchVoteUpdateDeleteLifecycle() throws InterruptedException {
 		String domain = "lifecycle-" + UUID.randomUUID() + ".example.test";
 		String sessionId = "lifecycle-session-" + UUID.randomUUID();

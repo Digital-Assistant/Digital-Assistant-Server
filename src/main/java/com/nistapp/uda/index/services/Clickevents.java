@@ -194,8 +194,10 @@ public class Clickevents {
 		s2.setUsersessionid(owner);
 		s2.setName(sequenceList.getName());
 		s2.setUserclicknodelist(sequenceList.getUserclicknodelist());
-		s2.setIsValid(sequenceList.getIsValid());
-		s2.setIsIgnored(sequenceList.getIsIgnored());
+		// Both columns are NOT NULL. A client that leaves them out gets what the SDK sends: valid and not ignored.
+		// Without the default the insert failed with "Column 'isIgnored' cannot be null" and a 500.
+		s2.setIsValid(sequenceList.getIsValid() != null ? sequenceList.getIsValid() : 1);
+		s2.setIsIgnored(sequenceList.getIsIgnored() != null ? sequenceList.getIsIgnored() : 0);
 		s2.setAdditionalParams(sequenceList.getAdditionalParams());
 
 		Integer draftStatusId = sequenceListStatus.getDraftStatusId();
