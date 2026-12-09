@@ -18,9 +18,11 @@ Releases are cut by Release Please, from the `master` branch. Feature work never
 
 ## Who does what
 
-- **Maintainers** merge `dev` into `master` and merge the release pull request.
-- **Agents never tag, create or move a release, or merge into `master`.** Agents may push their own branch and open a
-  pull request into `dev`. This is the rule in `AGENTS.md`.
+- **Maintainers** oversee releases and approve release pull requests.
+- **Agents** may push their own branch, open pull requests, and merge pull requests (`gh pr merge`) — including
+  `dev` -> `master`, release, and back-merge pull requests — only after receiving explicit permission from the user
+  and confirming CI checks are green. Agents never push directly to `dev` or `master`, force-push, or tag or publish
+  a release manually without explicit user permission. This matches `AGENTS.md`.
 - **The release workflow** is the only thing that creates tags and releases. It needs a GitHub App token, not the
   default token, so the pull requests it opens start the required checks.
 
