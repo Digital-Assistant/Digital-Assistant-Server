@@ -8,9 +8,9 @@
 
 The MariaDB schema is versioned as SQL files in `src/main/resources/db/migration/` (`V1.0.0__initial-import.sql`
 to `V1.0.9__ClickNodeOwner.sql`). Quarkus runs them at startup (`quarkus.flyway.migrate-at-start=true` and
-`repair-at-start=true` in `src/main/resources/application.properties`). The comment in `build.gradle` says the
-Quarkus-managed Flyway 9.17.0 does not support MariaDB 10.11, so `flyway-core` and `flyway-mysql` are forced to
-9.22.3. The reason for choosing Flyway over another tool is inferred, not recorded in the repository.
+`repair-at-start=true` in `src/main/resources/application.properties`, except in production). The comment in
+`build.gradle` says the Quarkus-managed Flyway 9.17.0 does not support MariaDB 10.11, so `flyway-core` and
+`flyway-mysql` are forced to 9.22.3. The reason for choosing Flyway over another tool is inferred, not recorded in the repository.
 
 ## Decision
 
@@ -34,4 +34,5 @@ Rationale for the tool choice: not recorded; owner to fill in.
 ### Negative and trade-offs
 
 - A forced version can drift from the Quarkus BOM and needs a check at each Quarkus upgrade.
-- `repair-at-start=true` repairs checksum mismatches silently; the owner may want to review that.
+- `repair-at-start=true` repairs checksum mismatches silently. Production now turns it off
+  ([ADR 0006](0006-gate-breaking-api-changes-and-stop-repair-in-production.md)).
