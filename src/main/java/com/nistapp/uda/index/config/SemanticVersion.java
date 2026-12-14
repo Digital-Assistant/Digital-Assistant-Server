@@ -13,7 +13,8 @@ import java.util.regex.Pattern;
  * @param preRelease the dot-separated pre-release identifiers, empty for a release
  */
 record SemanticVersion(BigInteger major, BigInteger minor, BigInteger patch, List<String> preRelease)
-		implements Comparable<SemanticVersion> {
+		implements
+			Comparable<SemanticVersion> {
 
 	private static final Pattern CORE = Pattern.compile("(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)");
 	private static final Pattern IDENTIFIER = Pattern.compile("[0-9a-zA-Z-]+");
