@@ -29,6 +29,8 @@ public class ApiAuthenticationTest {
 			"POST, /api/clickevents/sequence/delete",
 			"POST, /api/sequence/update",
 			"DELETE, /api/votes/deleteVote/1/x",
+			"POST, /api/votes",
+			"DELETE, /api/votes/1/x",
 	})
 	void anonymousIsRefused(String method, String path) {
 		given()
