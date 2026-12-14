@@ -170,17 +170,17 @@ A plain key from a higher source also beats a `%dev.` key from a lower one. For 
 ```
 quarkus.http.cors.origins=/.*/
 quarkus.http.cors.methods=GET,POST,PUT,PATCH,DELETE,OPTIONS
-quarkus.http.cors.headers=Content-Type,Authorization,X-Requested-With,x-sdk-client,udan-realm
+quarkus.http.cors.headers=Content-Type,Authorization,X-Requested-With,x-sdk-client,udan-realm,udan-sdk-version,udan-client
 quarkus.http.cors.access-control-allow-credentials=true
 ```
 
-`/.*/` is a regular expression: any origin is allowed and echoed back, which, unlike `*`, also works with credentials. Authentication is a bearer token, not the origin. The header list must be a comma-separated list that includes `udan-realm`, or the browser's preflight rejects every SDK call. Without these keys the server answers `403 CORS Rejected - Invalid origin`. Check with a preflight from an extension origin:
+`/.*/` is a regular expression: any origin is allowed and echoed back, which, unlike `*`, also works with credentials. Authentication is a bearer token, not the origin. The header list must be a comma-separated list that includes `udan-realm`, `udan-sdk-version` and `udan-client`, or the browser's preflight rejects every SDK call. Without these keys the server answers `403 CORS Rejected - Invalid origin`. Check with a preflight from an extension origin:
 
 ```
 curl -s -i -X OPTIONS <server>/api/user/getsessionkey -H 'Origin: chrome-extension://x' \
-  -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type,authorization,udan-realm'
+  -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type,authorization,udan-realm,udan-sdk-version,udan-client'
 ```
-Expect `200` or `204` with `Access-Control-Allow-Origin` and `udan-realm` in `Access-Control-Allow-Headers`.
+Expect `200` or `204` with `Access-Control-Allow-Origin` and `udan-realm`, `udan-sdk-version` and `udan-client` in `Access-Control-Allow-Headers`.
 
 **Container.** The image bakes in no database settings. Mount a properties file at `/deployments/config/additional.properties` (read-only) or pass `QUARKUS_DATASOURCE_*` and the other settings as environment variables; without them the container starts but cannot reach a database. The image names that file in the `QUARKUS_CONFIG_LOCATIONS` environment variable, so it ranks with the environment variables (300) and wins over the packaged files. See the comments in `src/main/docker/Dockerfile.jvm`. Every variable name (CI, scripts and these overrides) is listed in `scripts/ci/env.example`.
 

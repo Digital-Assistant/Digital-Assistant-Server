@@ -62,6 +62,17 @@ class ProductionSettingsTest {
 		assertEveryProfileLists(EXPOSED_HEADERS, List.of("Deprecation", "Sunset", "Link"));
 	}
 
+	/** A copy in {@code local.properties} wins over the list in {@code application.properties} and drifts from it. */
+	@Test
+	void localPropertiesDoesNotOverrideTheCorsHeaders() throws IOException {
+		Properties local = new Properties();
+		try (Reader reader = Files.newBufferedReader(Path.of("src", "main", "resources", "local.properties"),
+				StandardCharsets.UTF_8)) {
+			local.load(reader);
+		}
+		assertTrue(local.stringPropertyNames().stream().noneMatch(name -> name.endsWith(CORS_HEADERS)));
+	}
+
 	/** The unprefixed key must be set, and a profile that overrides it must not drop a name. */
 	private static void assertEveryProfileLists(String key, List<String> names) {
 		assertTrue(SETTINGS.containsKey(key), key + " must be set without a profile prefix");
