@@ -48,8 +48,7 @@ public class ClientVersionFilter {
 	@Inject
 	public ClientVersionFilter(Clock clock, ClientIdentity clientIdentity,
 			@ConfigProperty(name = "udan.client.min-sdk-version", defaultValue = "0.15.0") String minSdkVersion,
-			@ConfigProperty(name = "udan.client.missing-header-allowed-until",
-					defaultValue = "2027-01-31") LocalDate missingHeaderAllowedUntil) {
+			@ConfigProperty(name = "udan.client.missing-header-allowed-until", defaultValue = "2027-01-31") LocalDate missingHeaderAllowedUntil) {
 		this.clock = clock;
 		this.clientIdentity = clientIdentity;
 		this.minVersionText = minSdkVersion.strip();
