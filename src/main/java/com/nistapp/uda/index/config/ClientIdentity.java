@@ -8,7 +8,6 @@ import org.jboss.logging.MDC;
 
 import java.util.List;
 import java.util.Set;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -35,10 +34,6 @@ public class ClientIdentity {
 	// With no leading zeros, a digit limit is a range limit: 0.0 to 9.99, so at most 1000 versions.
 	private static final int MAX_MAJOR_DIGITS = 1;
 	private static final int MAX_MINOR_DIGITS = 2;
-	/** The expression that Semantic Versioning 2.0.0 suggests; run only on values up to the length cap. */
-	private static final Pattern SEMVER = Pattern.compile("(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)"
-			+ "(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?"
-			+ "(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?");
 	/** Ends the first product of {@code UDAN-Client}: its version, or a space or comment when it has none. */
 	private static final Pattern PRODUCT_END = Pattern.compile("[/ \t(]");
 
@@ -70,12 +65,13 @@ public class ClientIdentity {
 		if (value.length() > MAX_VALUE_LENGTH) {
 			return OTHER;
 		}
-		Matcher version = SEMVER.matcher(value);
-		if (!version.matches() || version.group(1).length() > MAX_MAJOR_DIGITS
-				|| version.group(2).length() > MAX_MINOR_DIGITS) {
-			return OTHER;
-		}
-		return version.group(1) + "." + version.group(2);
+		return SemanticVersion.parse(value).map(ClientIdentity::majorMinor).orElse(OTHER);
+	}
+
+	private static String majorMinor(SemanticVersion version) {
+		String major = version.major().toString();
+		String minor = version.minor().toString();
+		return major.length() > MAX_MAJOR_DIGITS || minor.length() > MAX_MINOR_DIGITS ? OTHER : major + "." + minor;
 	}
 
 	/** The first product name if it is a known one, {@code none} for no header, else {@code other}. */

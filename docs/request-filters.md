@@ -52,9 +52,10 @@ The `%test` profile sets the date to `9999-12-31`, so tests that send no header 
 
 ## Error bodies
 
-The missing-realm `400`, the client version `400` and the errors of the two exception mappers are `application/problem+json`. The
-[client contract](api/client-contract.md#error-format) lists the members. `config/ProblemDetails.java` builds these
-bodies, for the mappers and for HTTP filters. Use it for a new error of this kind.
+The missing-realm `400`, the client version `400` and the errors of the two exception mappers are
+`application/problem+json`. The [client contract](api/client-contract.md#error-format) lists the members.
+`config/ProblemDetails.java` builds these bodies, for the mappers and for HTTP filters. Use it for a new error of this
+kind.
 
 ## Filters
 
