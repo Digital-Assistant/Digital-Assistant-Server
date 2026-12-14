@@ -15,55 +15,59 @@ import static org.junit.jupiter.api.Assertions.*;
 @TestProfile(RequireRealmFilterTest.RealmRequired.class)
 class RequireRealmFilterTest {
 
-    public static class RealmRequired implements QuarkusTestProfile {
-        @Override
-        public Map<String, String> getConfigOverrides() {
-            return Map.of("udan.realm.required", "true");
-        }
-    }
+	public static class RealmRequired implements QuarkusTestProfile {
+		@Override
+		public Map<String, String> getConfigOverrides() {
+			return Map.of("udan.realm.required", "true");
+		}
+	}
 
-    @Test
-    void missingHeaderIsRejected() {
-        given().when().get("/api/user/getsessionkey")
-                .then().statusCode(400).body("error", containsString("UDAN-Realm"));
-    }
+	@Test
+	void missingHeaderIsRejected() {
+		given().when().get("/api/user/getsessionkey")
+				.then().statusCode(400)
+				.contentType("application/problem+json")
+				.body("status", equalTo(400))
+				.body("detail", containsString("UDAN-Realm"))
+				.body("error", containsString("UDAN-Realm"));
+	}
 
-    @Test
-    void emptyHeaderIsRejected() {
-        given().header("UDAN-Realm", " ").when().get("/api/user/getsessionkey")
-                .then().statusCode(400);
-    }
+	@Test
+	void emptyHeaderIsRejected() {
+		given().header("UDAN-Realm", " ").when().get("/api/user/getsessionkey")
+				.then().statusCode(400);
+	}
 
-    @Test
-    void missingHeaderIsRejectedBeforeAuthentication() {
-        // an authenticated endpoint without token and without realm: 400, not 401
-        given().when().get("/api/search/all").then().statusCode(400);
-    }
+	@Test
+	void missingHeaderIsRejectedBeforeAuthentication() {
+		// an authenticated endpoint without token and without realm: 400, not 401
+		given().when().get("/api/search/all").then().statusCode(400);
+	}
 
-    @Test
-    void headerAllowsTheRequest() {
-        given().header("UDAN-Realm", "UDAN-Plugin").when().get("/api/user/getsessionkey")
-                .then().statusCode(200);
-    }
+	@Test
+	void headerAllowsTheRequest() {
+		given().header("UDAN-Realm", "UDAN-Plugin").when().get("/api/user/getsessionkey")
+				.then().statusCode(200);
+	}
 
-    @Test
-    void preflightIsNotRejected() {
-        int status = given().when().options("/api/user/getsessionkey").statusCode();
-        assertNotEquals(400, status);
-    }
+	@Test
+	void preflightIsNotRejected() {
+		int status = given().when().options("/api/user/getsessionkey").statusCode();
+		assertNotEquals(400, status);
+	}
 
-    @Test
-    void pathsOutsideApiAreNotRejected() {
-        int status = given().when().get("/q/health/live").statusCode();
-        assertNotEquals(400, status);
-    }
+	@Test
+	void pathsOutsideApiAreNotRejected() {
+		int status = given().when().get("/q/health/live").statusCode();
+		assertNotEquals(400, status);
+	}
 
-    @Test
-    void ruleIsPureAndSmall() {
-        assertTrue(RequireRealmFilter.isRejected("GET", "/api/x", null));
-        assertTrue(RequireRealmFilter.isRejected("POST", "/api/x", ""));
-        assertFalse(RequireRealmFilter.isRejected("OPTIONS", "/api/x", null));
-        assertFalse(RequireRealmFilter.isRejected("GET", "/q/health", null));
-        assertFalse(RequireRealmFilter.isRejected("GET", "/api/x", "R"));
-    }
+	@Test
+	void ruleIsPureAndSmall() {
+		assertTrue(RequireRealmFilter.isRejected("GET", "/api/x", null));
+		assertTrue(RequireRealmFilter.isRejected("POST", "/api/x", ""));
+		assertFalse(RequireRealmFilter.isRejected("OPTIONS", "/api/x", null));
+		assertFalse(RequireRealmFilter.isRejected("GET", "/q/health", null));
+		assertFalse(RequireRealmFilter.isRejected("GET", "/api/x", "R"));
+	}
 }

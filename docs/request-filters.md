@@ -13,7 +13,7 @@ come from `config/RequireRealmFilter.java`.
 flowchart LR
     A[Request] --> B[CORS handler 300]
     B --> C[RequireRealmFilter 250]
-    C -->|no UDAN-Realm| X[400 JSON]
+    C -->|no UDAN-Realm| X[400 problem+json]
     C --> D[Authentication 200]
     D -->|no token| Y[401]
     D --> E[XssSanitizationFilter]
@@ -25,6 +25,12 @@ flowchart LR
 
 The `400` and `401` answers come from Quarkus HTTP handlers, before the JAX-RS filters. They carry no security
 headers. The `401` part follows from the handler order, and no test checks the headers on it.
+
+## Error bodies
+
+The missing-realm `400` and the errors of the two exception mappers are `application/problem+json`. The
+[client contract](api/client-contract.md#error-format) lists the members. `config/ProblemDetails.java` builds these
+bodies, for the mappers and for HTTP filters. Use it for a new error of this kind.
 
 ## Filters
 

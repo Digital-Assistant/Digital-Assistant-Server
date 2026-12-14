@@ -160,6 +160,7 @@ class AuthCorsMatrixTest {
 		given().when().get(path)
 				.then()
 				.statusCode(400)
+				.contentType("application/problem+json")
 				.body("error", containsString("UDAN-Realm"));
 	}
 
