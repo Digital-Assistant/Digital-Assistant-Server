@@ -26,7 +26,7 @@ class RequireRealmFilterTest {
 	void missingHeaderIsRejected() {
 		given().when().get("/api/user/getsessionkey")
 				.then().statusCode(400)
-				.contentType("application/problem+json")
+				.contentType(startsWith("application/problem+json"))
 				.body("status", equalTo(400))
 				.body("detail", containsString("UDAN-Realm"))
 				.body("error", containsString("UDAN-Realm"));

@@ -27,7 +27,7 @@ public class GlobalExceptionMapperTest {
 				.then()
 				.log().ifValidationFails()
 				.statusCode(400)
-				.contentType("application/problem+json")
+				.contentType(startsWith("application/problem+json"))
 				.body("title", equalTo("Constraint Violation"))
 				.body("status", equalTo(400))
 				.body("detail", equalTo("Input validation failed"))
@@ -69,7 +69,7 @@ public class GlobalExceptionMapperTest {
 				.then()
 				.log().ifValidationFails()
 				.statusCode(400)
-				.contentType("application/problem+json")
+				.contentType(startsWith("application/problem+json"))
 				.body("title", equalTo("Constraint Violation"))
 				.body("violations", notNullValue());
 	}

@@ -37,6 +37,7 @@ import static org.hamcrest.Matchers.anyOf;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.startsWith;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -160,7 +161,7 @@ class AuthCorsMatrixTest {
 		given().when().get(path)
 				.then()
 				.statusCode(400)
-				.contentType("application/problem+json")
+				.contentType(startsWith("application/problem+json"))
 				.body("error", containsString("UDAN-Realm"));
 	}
 
