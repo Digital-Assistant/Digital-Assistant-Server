@@ -26,9 +26,8 @@ GRADLE_CMD="${GRADLE_CMD:-./gradlew}"
 
 # oasdiff release pin. Take both values from https://github.com/oasdiff/oasdiff/releases: the version without
 # the leading "v", and the linux_amd64.tar.gz line of that release's checksums.txt. Change them together.
-# The breaking-change check fails while either value is unset.
-OASDIFF_VERSION=""
-OASDIFF_SHA256=""
+OASDIFF_VERSION="1.41.0"
+OASDIFF_SHA256="96365453163118e6503eb71742643d9ee67f91aedbaadd1a1ce9c6213e3b71c7"
 OASDIFF_BIN=""
 LEVELS_FILE="docs/api/oasdiff-levels.txt"
 IGNORE_FILE="docs/api/oasdiff-ignore.txt"
@@ -38,10 +37,6 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 ensure_oasdiff() {
 	[[ -z "$OASDIFF_BIN" ]] || return 0
-	if [[ -z "$OASDIFF_VERSION" || ! "$OASDIFF_SHA256" =~ ^[0-9a-f]{64}$ ]]; then
-		echo "::error::oasdiff is not pinned: set OASDIFF_VERSION and OASDIFF_SHA256 in scripts/ci/check-openapi.sh" >&2
-		exit 1
-	fi
 	if command -v oasdiff >/dev/null 2>&1 && [[ "$(oasdiff --version)" == "oasdiff version ${OASDIFF_VERSION}" ]]; then
 		OASDIFF_BIN="oasdiff"
 		return 0

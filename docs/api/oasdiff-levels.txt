@@ -1,3 +1,4 @@
 response-optional-property-removed err
-response-optional-header-removed err
+response-optional-write-only-property-removed err
 response-non-success-status-removed err
+optional-response-header-removed err
