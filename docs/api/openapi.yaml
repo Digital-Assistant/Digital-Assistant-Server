@@ -8,6 +8,8 @@ servers:
   description: Auto generated value
 - url: http://0.0.0.0:11081
   description: Auto generated value
+tags:
+- name: Votes
 paths:
   /api/admin:
     get:
@@ -870,6 +872,28 @@ paths:
       security:
       - SecurityScheme:
         - user
+  /api/votes:
+    post:
+      tags:
+      - Votes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SequenceVotes'
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SequenceList'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
   /api/votes/addVote:
     post:
       tags:
@@ -966,6 +990,30 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SequenceVotes'
+        "401":
+          description: Not Authorized
+        "403":
+          description: Not Allowed
+      security:
+      - SecurityScheme: []
+    delete:
+      tags:
+      - Votes
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          format: int64
+          type: integer
+      - name: userSessionId
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: No Content
         "401":
           description: Not Authorized
         "403":

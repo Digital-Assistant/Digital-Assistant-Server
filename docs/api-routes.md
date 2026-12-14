@@ -54,8 +54,10 @@ Auth column: "token" means the `api` policy applies and nothing more.
 | `GET /api/clickevents/suggested` | `Clickevents` | token | Click nodes picked at random for a domain |
 | `GET /api/votes/{id}` | `Votes` | token | Votes of a sequence |
 | `GET /api/votes/{id}/{userSessionId}` | `Votes` | token | One vote |
-| `POST /api/votes/addVote` | `Votes` | token | Add a vote |
-| `DELETE /api/votes/deleteVote/{id}/{userSessionId}` | `Votes` | token | Delete a vote |
+| `POST /api/votes` | `VoteResource` | token | Add or change the caller's vote |
+| `DELETE /api/votes/{id}/{userSessionId}` | `VoteResource` | token | Delete the caller's vote |
+| `POST /api/votes/addVote` | `legacy/LegacyVotes` | token | Deprecated: same as `POST /api/votes` (see below) |
+| `DELETE /api/votes/deleteVote/{id}/{userSessionId}` | `legacy/LegacyVotes` | token | Deprecated: same as `DELETE /api/votes/{id}/{userSessionId}` |
 | `GET /api/status/all` | `StatusService` | token | Statuses; `isActive` filter, default `true` |
 | `GET /api/status/category/{category}` | `StatusService` | token | Statuses of a category |
 | `GET /api/status/{id}` | `StatusService` | token | One status |
@@ -81,6 +83,8 @@ Auth column: "token" means the `api` policy applies and nothing more.
 - **`/search/links`.** The route still exists and is covered by `ApiAuthenticationTest`, which expects `401` without
   a token. Known callers (the browser SDK and the browser extension) do not call it.
   Treat it as unused by them. Do not remove it without checking other callers.
+- **Deprecated vote paths.** Their answers carry `Deprecation`, `Sunset` and `Link` headers. The values and the end
+  date are in [api/client-contract.md](api/client-contract.md#deprecated-vote-paths).
 - **Ownership.** Writes check the owner from the token and give `403` for someone else's data and `404` for an
   unknown id. See [README.md, "Configuration"](../README.md#configuration).
 

@@ -9,7 +9,8 @@ One Gradle module (`settings.gradle`, `rootProject.name = 'index'`), one Quarkus
 
 | Component | Where | Role |
 |---|---|---|
-| REST resources | `Domain.java`, `User.java`, `services/`, `users/` | JAX-RS endpoints (14 classes with `@Path`). New business services go in `services/` beside them ([CONVENTIONS.md](../../CONVENTIONS.md#5-api-design-jax-rs)) |
+| REST resources | `Domain.java`, `User.java`, `services/`, `users/`, `legacy/` | JAX-RS endpoints (16 classes with `@Path`). New business services go in `services/` beside them ([CONVENTIONS.md](../../CONVENTIONS.md#5-api-design-jax-rs)) |
+| Deprecated paths | `legacy/` | Old paths that only delegate to a service and add the `Deprecation`, `Sunset` and `Link` headers ([client contract](../api/client-contract.md#deprecated-vote-paths)). Today: the two old vote paths |
 | Users and identity | `users/` | User and admin endpoints, the caller's identity from the token (`CurrentUser`), the account service |
 | Filters and tenant | `config/` | Realm check, tenant resolver, security headers, XSS sanitising, error mappers |
 | Entities | `models/` | JPA and Hibernate Search entities |
