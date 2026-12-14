@@ -35,12 +35,9 @@ public class ClientIdentity {
 	// With no leading zeros, a digit limit is a range limit: 0.0 to 9.99, so at most 1000 versions.
 	private static final int MAX_MAJOR_DIGITS = 1;
 	private static final int MAX_MINOR_DIGITS = 2;
-	/**
-	 * The expression that Semantic Versioning 2.0.0 suggests; run only on values up to the length cap. The groups are
-	 * major, minor, patch and pre-release.
-	 */
-	static final Pattern SEMVER = Pattern.compile("(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)"
-			+ "(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?"
+	/** The expression that Semantic Versioning 2.0.0 suggests; run only on values up to the length cap. */
+	private static final Pattern SEMVER = Pattern.compile("(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)"
+			+ "(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?"
 			+ "(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?");
 	/** Ends the first product of {@code UDAN-Client}: its version, or a space or comment when it has none. */
 	private static final Pattern PRODUCT_END = Pattern.compile("[/ \t(]");

@@ -4,6 +4,7 @@ import java.math.BigInteger;
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * A <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning 2.0.0</a> version, ordered by its precedence
@@ -14,23 +15,47 @@ import java.util.regex.Matcher;
 record SemanticVersion(BigInteger major, BigInteger minor, BigInteger patch, List<String> preRelease)
 		implements Comparable<SemanticVersion> {
 
-	/** The version in the text, or empty when the text is not a version of at most the header length cap. */
+	private static final Pattern CORE = Pattern.compile("(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)");
+	private static final Pattern IDENTIFIER = Pattern.compile("[0-9a-zA-Z-]+");
+
+	/**
+	 * The version in the text, or empty when the text is not a version. A long version is still a version. The
+	 * pre-release and build parts are checked one identifier at a time, because one expression for the whole text can
+	 * overflow the stack on a long value.
+	 */
 	static Optional<SemanticVersion> parse(String text) {
 		if (text == null) {
 			return Optional.empty();
 		}
 		String value = text.strip();
-		if (value.length() > ClientIdentity.MAX_VALUE_LENGTH) {
+		int plus = value.indexOf('+');
+		if (plus >= 0 && !identifiers(value.substring(plus + 1)).stream().allMatch(SemanticVersion::isIdentifier)) {
 			return Optional.empty();
 		}
-		Matcher version = ClientIdentity.SEMVER.matcher(value);
-		if (!version.matches()) {
+		String precedence = plus < 0 ? value : value.substring(0, plus);
+		int dash = precedence.indexOf('-');
+		Matcher core = CORE.matcher(dash < 0 ? precedence : precedence.substring(0, dash));
+		List<String> preRelease = dash < 0 ? List.of() : identifiers(precedence.substring(dash + 1));
+		if (!core.matches() || !preRelease.stream().allMatch(SemanticVersion::isPreReleaseIdentifier)) {
 			return Optional.empty();
 		}
-		String preRelease = version.group(4);
-		return Optional.of(new SemanticVersion(new BigInteger(version.group(1)), new BigInteger(version.group(2)),
-				new BigInteger(version.group(3)),
-				preRelease == null ? List.of() : List.of(preRelease.split("\\."))));
+		return Optional.of(new SemanticVersion(new BigInteger(core.group(1)), new BigInteger(core.group(2)),
+				new BigInteger(core.group(3)), preRelease));
+	}
+
+	/** The dot-separated parts, empty ones included so that they are refused. */
+	private static List<String> identifiers(String part) {
+		return List.of(part.split("\\.", -1));
+	}
+
+	private static boolean isIdentifier(String identifier) {
+		return IDENTIFIER.matcher(identifier).matches();
+	}
+
+	/** A numeric pre-release identifier has no leading zero. */
+	private static boolean isPreReleaseIdentifier(String identifier) {
+		return isIdentifier(identifier)
+				&& !(identifier.length() > 1 && identifier.startsWith("0") && isNumber(identifier));
 	}
 
 	@Override

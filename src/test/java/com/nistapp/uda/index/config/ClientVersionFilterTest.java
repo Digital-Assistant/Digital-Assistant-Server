@@ -54,6 +54,15 @@ class ClientVersionFilterTest {
 	}
 
 	@Test
+	void aLongTooOldVersionIsRefused() {
+		for (String version : List.of("0.14.1+" + "a".repeat(200), "0.15.0-" + "a.".repeat(5000) + "a",
+				"0.14.1-rc.1+" + "b.".repeat(5000) + "b")) {
+			assertFalse(before.isSupported(version, null));
+			assertFalse(after.isSupported(version, "udan-extension/1.0.0"));
+		}
+	}
+
+	@Test
 	void theMinimumAndNewerVersionsPass() {
 		for (String version : List.of("0.15.0", " 0.15.0 ", "0.15.0+build.5", "0.15.1", "0.15.1-rc.1", "0.16.0",
 				"0.100.0", "1.0.0", "10.0.0", "99999999999999999999.0.0")) {
@@ -120,8 +129,8 @@ class ClientVersionFilterTest {
 	/** The client contract treats a value that is not a semantic version as a missing header. */
 	@Test
 	void aValueThatIsNotAVersionCountsAsNoHeader() {
-		for (String value : List.of("abc", "0.14", "v0.14.1", "0.014.1", "0.14.1.2", "0.14.1, 0.15.0",
-				"0.15.0-" + "a.".repeat(5000) + "a")) {
+		for (String value : List.of("abc", "0.14", "v0.14.1", "0.014.1", "0.14.1.2", "0.14.1, 0.15.0", "0.14.1-",
+				"0.14.1+", "0.14.1-01", "0.14.1-a..b", "0.14.1+a+b", "0.14.1-" + "a.".repeat(5000))) {
 			assertTrue(before.isSupported(value, null), value);
 			assertFalse(after.isSupported(value, null), value);
 			assertTrue(after.isSupported(value, "example-client/1.0.0"), value);
