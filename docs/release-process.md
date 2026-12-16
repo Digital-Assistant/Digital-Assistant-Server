@@ -60,6 +60,28 @@ A deploy ships an image digest, not a tag. TEST and PROD run the same digest.
 7. **SDK and clients last.** When the release changes the client contract (`docs/api/client-contract.md`), the
    Server ships first. SDK and client releases that depend on it follow.
 
+## Shipping to TEST and PROD
+
+A deploy does not wait for a release tag. PROD runs an image digest that was built from `dev` and already ran on TEST.
+Follow these steps for each release that reaches PROD (learned in the API compatibility release, December 2026):
+
+1. **Config keys first.** If the release reads a new configuration key, add it to the TEST config and to the PROD
+   config before the PROD deploy. The PROD deploy compares key names with TEST and refuses while PROD lacks one.
+2. **New request headers.** A header that a browser client sends must be in `quarkus.http.cors.headers` in every
+   profile and in the TEST and PROD config. Otherwise the browser preflight fails. A local override file can hide a
+   missing header, so test the preflight with the shipped profile.
+3. **Deploy TEST, then PROD with the same digests.** Pass the digests explicitly to `Deploy to PROD`
+   (`digest_server`, `digest_nestjs`). Deploy no other image to TEST in between, because PROD accepts only a digest
+   that TEST ran last or before last.
+4. **Write down the rollback digests** that PROD runs before you deploy. A rollback is a new `Deploy to PROD` run
+   with them.
+5. **Check the client contract after the deploy.** Send a CORS preflight that lists the client headers, then a
+   request without client headers, one with an old SDK version and one with the current SDK version. Compare the
+   status codes with the contract in `udan.client.*` (`min-sdk-version`, `missing-header-allowed-until`).
+6. **Consumers ship after the Server.** An SDK or client that needs the new contract is promoted only after PROD runs
+   it. Record each cut-off date, such as `udan.client.missing-header-allowed-until`, with the callers that must ship
+   before it.
+
 ## Related
 
 - Contribution flow and PR title rule: [`CONTRIBUTING.md`](../CONTRIBUTING.md)
