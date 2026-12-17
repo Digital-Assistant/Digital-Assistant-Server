@@ -153,5 +153,12 @@ The Server supports these SDK minor versions, such as `0.15` or `0.16`:
 - every SDK minor released in the last 6 months
 - at least the two latest SDK minors, even when they are older
 
-The Server gives 90 days notice before it retires a minor. The window starts with `0.15.0`. Releases before `0.15.0` are outside it: the [version rules](#version-rules) set
-their end date.
+The Server gives 90 days notice before it retires a minor. The window starts with `0.15.0`. Releases before `0.15.0`
+are outside it: the [version rules](#version-rules) set their end date.
+
+This written window is required because the Server and its callers never deploy together
+([workspace ADR 0003][workspace-adr-0003]). Browser extensions update over days to weeks per store, hosted Client
+`<script>` pages update all at once on deploy, and host apps pinning the npm SDK stay on old versions indefinitely.
+Waiting for traffic from an old version to reach zero is therefore not a reliable retirement signal.
+
+[workspace-adr-0003]: https://github.com/Digital-Assistant/udan-workspace/blob/dev/docs/adr/0003-distribution-channels-and-release-decoupling.md
