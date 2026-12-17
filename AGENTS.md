@@ -49,6 +49,10 @@ The rules for code are the same for people and agents. They live outside this fi
     the tenant header (ADR 0002) and data access through repositories (ADR 0003).
 *   **Where things are:** [`docs/architecture/overview.md`](docs/architecture/overview.md) maps the packages, entry
     points, data stores and the tenant flow.
+*   **API compatibility & release decoupling:** [`docs/api/client-contract.md`](docs/api/client-contract.md) and
+    [ADR 0006](docs/adr/0006-gate-breaking-api-changes-and-stop-repair-in-production.md) set the caller contract,
+    support window and OpenAPI gate. The Server serves concurrent client versions across extension stores, hosted
+    Client scripts and pinned npm SDK apps ([workspace ADR 0003][workspace-adr-0003]).
 *   **Configuration sources and keys:** [`README.md`, "Configuration"](README.md#configuration).
 
 ## How to write for people
@@ -108,3 +112,5 @@ Section 3 links the map of the code.
 ## Agent notes
 - Prefer a code-graph tool (the codebase-memory MCP: `search_graph`, `trace_path`, `get_code_snippet`) over grep for code questions; the index project name is derived from this directory. `.mcp.json` registers the server; a tool that reads another config file copies the `codebase-memory-mcp` entry from it. Keep the index fresh: re-index at the start of a task and after your last commit, and check it with `detect_changes`.
 - Do not start the server or start the local infrastructure unless the task needs it; the local infrastructure comes from `udan-workspace` (`./udan up infra`, see `README.md`). To run the Server without the workspace, see `README.md`, "Run the Server alone".
+
+[workspace-adr-0003]: https://github.com/Digital-Assistant/udan-workspace/blob/dev/docs/adr/0003-distribution-channels-and-release-decoupling.md
