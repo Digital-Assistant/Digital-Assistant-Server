@@ -48,12 +48,15 @@ To use a checkout you already have instead of the cloned copy, list it in the wo
 
 ### Setup (non-interactive)
 
-Needs JDK 21 on `JAVA_HOME`. This resolves the locked dependencies (`gradle.lockfile`) and compiles the project.
-It asks no questions and needs no running services:
+Needs JDK 21 on `JAVA_HOME`. This resolves the locked dependencies (`gradle.lockfile`) and compiles the project
+and its tests. It asks no questions and needs no running services:
 
 ```bash
-./gradlew assemble
+./gradlew assemble testClasses
 ```
+
+`testClasses` matters because `quarkusDev` also compiles the tests for continuous testing. Without it, the first
+`./start-server.sh` downloads the test dependencies and compiles the tests before Quarkus starts.
 
 This is the one setup command for people and for coding agents. `AGENTS.md` points here and does not repeat it.
 
