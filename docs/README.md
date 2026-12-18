@@ -13,6 +13,7 @@ Rules for writing pages are in [STYLE_GUIDE.md](STYLE_GUIDE.md).
 | [operations/flyway-expand-and-contract.md](operations/flyway-expand-and-contract.md) | Expand-and-contract rules so Flyway migrations stay safe across image rollbacks |
 | [operations/dependency-scanning.md](operations/dependency-scanning.md) | OSV-Scanner ratchet, `osv-scanner.toml` expiry policy, and `k6` smoke usage |
 | [preflight-check.md](preflight-check.md) | What `pre-flight-check.sh` checks and what its messages mean |
+| [macos-preflight.md](macos-preflight.md) | What `pre-flight-check.sh` needs on macOS (`coreutils` for `gtimeout`) and what happens without it |
 | [likec4/README.md](likec4/README.md) | The LikeC4 model of the Server: internals and dependencies |
 | [adr/README.md](adr/README.md) | Decision records (index, template, first records) |
 | [workflow-profiles.md](workflow-profiles.md) | The `workflow:` label profiles and the six refinement prompts agents apply |
