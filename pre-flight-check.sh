@@ -28,6 +28,30 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
+# Pick the timeout command: GNU `timeout` first, then `gtimeout` (Homebrew coreutils on macOS).
+# Stock macOS has neither. Then the hint prints once, here (not in the function, which also runs
+# in subshells), and the commands run without a wrapper.
+TIMEOUT_BIN=""
+if command -v timeout &> /dev/null; then
+    TIMEOUT_BIN="timeout"
+elif command -v gtimeout &> /dev/null; then
+    TIMEOUT_BIN="gtimeout"
+else
+    echo -e "${YELLOW}⚠️  No timeout command found; running checks without a time limit."
+    echo -e "   Install coreutils on macOS: brew install coreutils${NC}"
+fi
+
+# run_with_timeout SECONDS COMMAND [ARG...]: runs COMMAND under $TIMEOUT_BIN, or bare if none exists.
+run_with_timeout() {
+    local seconds=$1
+    shift
+    if [ -n "$TIMEOUT_BIN" ]; then
+        "$TIMEOUT_BIN" "$seconds" "$@"
+    else
+        "$@"
+    fi
+}
+
 # A relative UDAN_WORKSPACE means "relative to where I am", so resolve it before the cd.
 WS="${UDAN_WORKSPACE:-}"
 case "$WS" in
@@ -222,7 +246,7 @@ fi
 
 # What the RUNNING MariaDB serves can lag the file on disk: the container reads its
 # --ssl-cert at startup, so newly regenerated certs do nothing until a restart.
-SERVED_PEM=$(echo | timeout 5 openssl s_client -connect 127.0.0.1:3306 -starttls mysql 2>/dev/null)
+SERVED_PEM=$(echo | run_with_timeout 5 openssl s_client -connect 127.0.0.1:3306 -starttls mysql 2>/dev/null)
 if [ -n "$SERVED_PEM" ] && echo "$SERVED_PEM" | openssl x509 -noout &>/dev/null; then
     if echo "$SERVED_PEM" | openssl x509 -noout -checkend 0 &>/dev/null; then
         echo -e "   Served by mariadb-local: ${GREEN}valid${NC}"
@@ -283,7 +307,7 @@ if [ -n "$DB_CLIENT" ]; then
         FAILED_CHECKS=$((FAILED_CHECKS+1))
     fi
 else
-    if timeout 1 bash -c "</dev/tcp/127.0.0.1/3306" 2>/dev/null; then
+    if run_with_timeout 1 bash -c "</dev/tcp/127.0.0.1/3306" 2>/dev/null; then
         echo -e "${YELLOW}PORT OPEN (Client not installed; credentials NOT verified)${NC}"
         WARNINGS=$((WARNINGS+1))
     else
@@ -304,7 +328,7 @@ if command -v psql &> /dev/null; then
         FAILED_CHECKS=$((FAILED_CHECKS+1))
     fi
 else
-    if timeout 1 bash -c "</dev/tcp/127.0.0.1/5432" 2>/dev/null; then
+    if run_with_timeout 1 bash -c "</dev/tcp/127.0.0.1/5432" 2>/dev/null; then
         echo -e "${YELLOW}PORT OPEN (Client not installed)${NC}"
     else
         echo -e "${RED}UNREACHABLE${NC}"
